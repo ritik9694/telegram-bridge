@@ -17,7 +17,12 @@ API_ID = int(get_required("API_ID"))
 API_HASH = get_required("API_HASH")
 SESSION_NAME = os.getenv("SESSION_NAME", "xenovra_session")
 
-SOURCE_CHAT_ID = os.getenv("SOURCE_CHAT_ID", "").strip()
+_raw_source = os.getenv("SOURCE_CHAT_ID", "").strip()
+SOURCE_CHAT_ID = (
+    int(_raw_source)
+    if _raw_source.lstrip("-").isdigit()
+    else _raw_source
+)
 
 BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 BOT_USERNAME = os.getenv("BOT_USERNAME", "").strip()
@@ -35,5 +40,6 @@ MAX_CONCURRENT_DOWNLOADS = int(
 )
 
 DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
+
 NOTIFY_CHAT_ID = os.getenv("NOTIFY_CHAT_ID", "").strip()
 PUBLIC_VIDEO_CHANNEL = os.getenv("PUBLIC_VIDEO_CHANNEL", "").strip()
